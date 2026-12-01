@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shengji",
+  "main": "./src/worker/index.ts",
+  // Keep this at or below the workerd date bundled with @cloudflare/vite-plugin
+  // (1.70.2 ships workerd 1.20261123.x) to avoid the local fallback warning.
+  "compatibility_date": "2026-11-20",
+  "upload_source_maps": true,
+  "observability": { "enabled": true },
+  "assets": {
+    // "directory" is not used with the Vite plugin; the build output fills it in.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "RoomDO" }]
+  },
+  // Legacy migrations form (mutually exclusive with "exports"; moving to
+  // "exports" later is possible, moving back is not).
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RoomDO"] }]
+}

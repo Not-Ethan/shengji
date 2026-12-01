@@ -1,0 +1,515 @@
+/* The round end and game over screens (design 5.8; mockup round-flow.html,
+   .endL .res .math .kitty .ptable .prow2 .footL), the toasts' layer and the
+   connection banner. Sizes are logical px in the scaled stage: at the phone
+   target the bar (32 px) and the foot (46 px) leave 242 px for the summary,
+   which src/client/screens/RoundEnd.tsx lays out to fit (the players in one
+   column, or two at a big table). Every z-index stays below the sheets'
+   scrim (table.css .sheet-scrim) except the connection banner, which must
+   show whatever is open. */
+
+.end-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.end-bar-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ---- The summary: result on the left, players on the right --------------- */
+
+.end-body {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  gap: 16px;
+  padding: 14px 16px 6px;
+}
+
+.end-result {
+  flex: none;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.end-headline {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.end-headline.lose {
+  color: var(--text-soft);
+}
+
+.end-gain {
+  margin-top: -4px;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.end-math {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.end-math p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.end-math b {
+  color: #fff;
+  font-weight: 800;
+}
+
+/* Who won the last trick; tapping it opens the last trick. */
+.end-last {
+  display: block;
+  max-width: 100%;
+  padding: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 18px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: underline dotted rgba(147, 160, 184, 0.6);
+  text-underline-offset: 3px;
+}
+
+.end-last:hover {
+  color: var(--text-soft);
+}
+
+.end-last:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+.end-math .end-total {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 13px;
+}
+
+.end-body.narrow .end-math .end-total {
+  font-size: 12.5px;
+}
+
+.end-kitty .end-kitty-label {
+  margin: 0 0 5px;
+}
+
+.end-kitty-cards {
+  position: relative;
+  flex: none;
+}
+
+.kitty-slot {
+  position: absolute;
+  display: block;
+}
+
+/* The players (mockup .ptable, .prow2). The rows' height and how many go in
+   a column are set inline. */
+.end-table {
+  flex: 1 1 auto;
+  min-width: 0;
+  align-self: flex-start;
+  display: grid;
+  grid-auto-flow: column;
+  padding: 4px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 12px;
+}
+
+.end-table[data-columns="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  padding: 4px 10px;
+}
+
+.end-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 52px 88px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.end-row.last {
+  border-bottom: 0;
+}
+
+/* Two columns at a big table: the dealer and friends get badges instead of a
+   side column. */
+.end-row.compact {
+  grid-template-columns: minmax(0, 1fr) 40px auto;
+  column-gap: 6px;
+  font-size: 11px;
+}
+
+.end-who {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.end-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.end-side {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.end-side.g {
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+.end-pts {
+  font-variant-numeric: tabular-nums;
+}
+
+.end-lv {
+  text-align: right;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.end-lv.up {
+  color: var(--up);
+  font-weight: 800;
+}
+
+/* ---- The foot: who deals next, the speed, Next round --------------------- */
+
+.end-foot {
+  flex: none;
+  height: 46px;
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px 8px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}
+
+.end-next {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.end-next b {
+  color: #fff;
+}
+
+.end-next.over-note {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.btn.end-go {
+  height: 32px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.end-waiting {
+  flex: none;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* The dealing speed, between rounds (design 5.2: the host may change it). */
+.end-speed {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.end-speed-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 11px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.end-seg {
+  display: flex;
+  gap: 3px;
+}
+
+.end-seg button {
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.end-seg button:hover:not(:disabled):not(.on) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.end-seg button.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.end-seg button:disabled {
+  cursor: default;
+}
+
+.end-seg button:disabled:not(.on) {
+  opacity: 0.5;
+}
+
+.end-seg button:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+/* ---- Game over ------------------------------------------------------------ */
+
+.over-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.over-top {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 14px 16px 0;
+}
+
+.over-headline {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--gold-soft);
+}
+
+.over-passed {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.over-top .over-label {
+  margin: 12px 0 6px;
+}
+
+.over-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 6px;
+}
+
+.over-chip {
+  min-width: 0;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.over-chip.won {
+  border-color: rgba(231, 184, 75, 0.75);
+}
+
+.over-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.over-lv {
+  flex: none;
+  color: var(--text-soft);
+}
+
+.over-chip.won .over-lv {
+  color: var(--gold-soft);
+}
+
+.over-badge {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* In the scrolling body the summary takes the height it needs. */
+.over-scroll .end-body {
+  flex: none;
+  padding-top: 0;
+}
+
+/* ---- Toasts and the connection banner ------------------------------------- */
+
+/* A strip just under the screen's bar; the toasts (table.css .toasts) hang
+   from it, centred. The bar is 32 px on the table and the end screens; the
+   lobby's is taller, so the layer is moved down there. On the table the strip
+   is the bar itself: under it every pixel is a seat or a card, and a toast
+   must not hide the seat it speaks of. */
+.toast-layer {
+  position: absolute;
+  z-index: 40;
+  top: 32px;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.toast-layer.tall {
+  top: 44px;
+}
+
+.toast-layer.on-bar {
+  top: 1px;
+}
+
+/* Over the bar, toasts that come together sit side by side: a second line
+   would hang over the top row of seats. */
+.toast-layer.on-bar .toasts {
+  flex-direction: row;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 16px);
+}
+
+/* A toast alone over the bar may be as wide as its row: the longest (nobody
+   declared, with a sixteen-letter dealer) needs about 600 px, and cut short it
+   would lose who deals. Side by side they still shrink to share the row. */
+.toast-layer.on-bar .toast {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+.toast.notice {
+  border-color: rgba(127, 180, 255, 0.6);
+  color: var(--hint-text);
+}
+
+.toast.error {
+  border-color: rgba(255, 139, 128, 0.7);
+  color: #ffb9b0;
+}
+
+.offline-banner {
+  position: absolute;
+  z-index: 55;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 24px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 139, 128, 0.7);
+  border-radius: 999px;
+  background: #4a1d1a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  color: #ffd9d4;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.offline-spinner {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 2px solid rgba(255, 217, 212, 0.35);
+  border-top-color: #ffd9d4;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .offline-spinner {
+    animation: none;
+  }
+}

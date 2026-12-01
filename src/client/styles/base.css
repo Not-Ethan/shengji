@@ -1,0 +1,687 @@
+/* Base styles: reset, the stage, shared controls, and the screens outside the
+   table (home, join, room messages). Sizes are pixels in the stage's logical
+   canvas, which is scaled to the viewport (components/Stage.tsx). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+}
+
+body {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+/* ---- Stage and screen frame ------------------------------------------- */
+
+/* A long press (a held card, a slow tap) selects nothing and opens no callout
+   menu; what a player may want to copy stays selectable: the fields, and the
+   lobby's room code. */
+.stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.stage input,
+.stage textarea,
+.stage .lobby-code {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen-bar {
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-faint);
+  white-space: nowrap;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.screen-bar-mid {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.screen-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 12px 20px;
+}
+
+.code-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.code-tag-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.code-tag-code {
+  font: 600 13px var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--text-soft);
+}
+
+/* ---- Language switch (mockup .lang) ------------------------------------ */
+
+.lang-switch {
+  flex: none;
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.lang-switch button {
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+}
+
+.lang-switch button.on {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: -2px;
+}
+
+/* ---- Buttons and fields ------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.05s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+.btn-go {
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--text-soft);
+}
+
+.field {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text);
+  /* 16px keeps iOS from zooming in on focus. */
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.field::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--gold-soft);
+}
+
+.field-code {
+  font-family: var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field-code::placeholder {
+  font-family: var(--font);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.field-label,
+.section-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field-label {
+  margin-bottom: 6px;
+}
+
+.section-label {
+  margin: 14px 0 8px;
+}
+
+.field-note {
+  margin: 4px 0 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.form-problem {
+  min-height: 16px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--red-soft);
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---- Names ---------------------------------------------------------------- */
+
+.name-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-offline {
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.badge-host {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid rgba(231, 184, 75, 0.6);
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 14px;
+  color: var(--gold-soft);
+  vertical-align: 1px;
+}
+
+/* ---- Home -------------------------------------------------------------- */
+
+.home {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+.home-hero {
+  flex: 0 1 290px;
+  min-width: 0;
+}
+
+.home-fan {
+  position: relative;
+  width: 150px;
+  height: 66px;
+  margin: 0 0 14px 4px;
+}
+
+.deco-card {
+  position: absolute;
+  top: 0;
+  left: calc(var(--i) * 26px);
+  width: 44px;
+  height: 62px;
+  padding: 4px 0 0 5px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  font-weight: 800;
+  line-height: 1;
+  transform: rotate(calc((var(--i) - 1.5) * 7deg));
+  transform-origin: 50% 120%;
+}
+
+.deco-card.red {
+  color: var(--red-suit);
+}
+
+.deco-card b {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.04em;
+}
+
+.deco-card i {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-style: normal;
+}
+
+.home-title {
+  font-size: 60px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.home-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+.home-tagline {
+  max-width: 260px;
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.home-panel {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 8px;
+}
+
+.home-panel > .btn-go {
+  width: 100%;
+}
+
+.home-panel .join-row .btn {
+  min-width: 86px;
+}
+
+/* ---- Join step ----------------------------------------------------------- */
+
+.join {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.join-side {
+  flex: 0 1 280px;
+  min-width: 0;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.join-title {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* The column never grows past the screen: with many offline seats only the
+   claim list scrolls, inside its panel. */
+.join-main {
+  flex: 0 0 330px;
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.join-main > * {
+  flex: none;
+}
+
+.join-main > .panel {
+  padding: 10px 14px;
+}
+
+.join-main > .form-problem {
+  margin-top: 0;
+}
+
+.join-main > .form-problem:empty {
+  display: none;
+}
+
+.join-panel .btn {
+  min-width: 86px;
+}
+
+.join-main > .claim-panel {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.claim-panel .panel-title {
+  margin-bottom: 2px;
+}
+
+.claim-list {
+  flex: 0 1 auto;
+  min-height: 32px; /* at least one row of buttons */
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 1px; /* room for the buttons' borders at the scroll edges */
+  overflow-y: auto;
+}
+
+.btn.claim-btn {
+  display: inline-block;
+  max-width: 100%;
+  height: 30px;
+  padding: 0 13px;
+  font-size: 13.5px;
+  line-height: 28px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.closed-panel {
+  text-align: center;
+}
+
+/* ---- Room messages: missing, connecting, placeholders ------------------- */
+
+.message {
+  margin: auto;
+  max-width: 480px;
+  max-height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.message h1 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.message p {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.message .name-chips {
+  justify-content: center;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--line);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---- Rotate prompt --------------------------------------------------------- */
+
+.rotate-prompt {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+}
+
+@media (orientation: portrait) and (max-width: 599px) {
+  .rotate-prompt {
+    display: flex;
+  }
+}
+
+.rotate-prompt h2 {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.rotate-prompt p {
+  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.rotate-phone {
+  position: relative;
+  width: 46px;
+  height: 78px;
+  margin-bottom: 8px;
+  border: 3px solid var(--text-soft);
+  border-radius: 10px;
+  animation: rotate-hint 2.4s ease-in-out infinite;
+}
+
+.rotate-phone-screen {
+  position: absolute;
+  inset: 6px 4px;
+  border-radius: 3px;
+  background: radial-gradient(ellipse at 50% 40%, var(--felt-a), var(--felt-b));
+}
+
+@keyframes rotate-hint {
+  0%,
+  20% {
+    transform: rotate(0deg);
+  }
+  50%,
+  80% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-phone,
+  .spinner {
+    animation: none;
+  }
+
+  .rotate-phone {
+    transform: rotate(-90deg);
+  }
+}

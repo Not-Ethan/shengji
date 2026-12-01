@@ -1,0 +1,970 @@
+/* The table (design 5.3–5.7; mockup hand-ideas.html option C, round-flow.html):
+   top bar 32 px, the table area, the action row 36 px, the hand 84 px. Sizes
+   are logical px in the scaled stage. Positions inside the table area come
+   from src/client/lib/seatLayout.ts. */
+
+.table-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- Top bar (mockup .barL) ------------------------------------------------ */
+
+.topbar {
+  flex: none;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line-faint);
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.topbar-code {
+  flex: none;
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.trump-badge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.trump-badge .badge-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.trump-badge small {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Exactly the room the rest of the bar leaves (flex-basis 0), whatever the
+   pills inside need: TopBar shows only the whole pills that fit. */
+.calls {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* TopBar.tsx CALL_GAP */
+  overflow: hidden;
+}
+
+/* Every call at its natural width, out of sight, for TopBar to measure. */
+.calls-ruler {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.calls-label {
+  flex: none;
+}
+
+.call-pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 180px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px 2px 3px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+.call-pill.answered {
+  border-style: solid;
+  border-color: rgba(47, 194, 150, 0.7);
+  color: var(--text);
+}
+
+.call-card {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--card-ink);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.call-card.red {
+  color: var(--red-suit);
+}
+
+.call-x {
+  margin-left: 3px;
+}
+
+.call-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Whether the dealer holds the called card: 庄✓ in gold, 庄✗ muted. */
+.call-holds {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.call-holds.yes {
+  color: var(--gold-soft);
+}
+
+.call-more {
+  flex: none;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.meter {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.meter-track {
+  display: block;
+  width: 46px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+
+.meter b {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.levels-btn {
+  flex: none;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.levels-btn:focus-visible,
+.call-more:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+.topbar .lang-switch button {
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+/* ---- Badges shared by chips, the levels button and the sheets ------------- */
+
+.badge-z {
+  flex: none;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.badge-f {
+  flex: none;
+  padding: 0 4px;
+  border: 1px solid rgba(47, 194, 150, 0.8);
+  border-radius: 4px;
+  color: #7be3c1;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.seat-off {
+  flex: none;
+  margin-left: auto;
+  padding: 0 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* ---- The table area ------------------------------------------------------- */
+
+.table-area {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.felt {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 26px;
+  bottom: 4px;
+  border-radius: 70px;
+  background: radial-gradient(ellipse at 50% 40%, var(--felt-a), var(--felt-b));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.felt.compact {
+  left: 74px;
+  right: 74px;
+  top: 32px;
+  bottom: 2px;
+  border-radius: 40px;
+}
+
+/* Seat chips (mockup .seat). */
+.seat {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 104px;
+  height: 40px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.seat.dealer {
+  border-color: rgba(231, 184, 75, 0.75);
+}
+
+.seat.turn {
+  border: 1.5px dashed var(--gold);
+  padding: 3.5px 6.5px;
+}
+
+.seat.offline {
+  border-style: dashed;
+  background: rgba(23, 35, 58, 0.7);
+}
+
+.seat.offline .seat-name {
+  color: var(--muted);
+}
+
+/* The unplugged mark of an offline player, just before the level. */
+.seat-offline {
+  flex: none;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  color: #ffb9b0;
+}
+
+.seat-offline + .seat-lv {
+  margin-left: 0;
+}
+
+.seat.compact .seat-offline {
+  margin-left: 0;
+}
+
+.seat-l1 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.seat-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.seat-lv {
+  flex: none;
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.seat-l2 {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.seat-l2 b {
+  font-weight: 700;
+  color: var(--blue);
+}
+
+.seat-l2 .sep {
+  color: var(--muted);
+}
+
+.seat.compact {
+  width: 68px; /* seatLayout.ts COMPACT_CHIP */
+  height: 28px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.seat.compact.turn {
+  padding: 0.5px 4.5px;
+}
+
+.seat.compact .seat-l1 {
+  font-size: 10.5px;
+}
+
+.seat.compact .seat-lv {
+  margin-left: 0;
+  margin-right: auto;
+  font-size: 9px;
+}
+
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dot-dealer {
+  background: var(--gold);
+}
+
+.dot-friend {
+  background: var(--tractor);
+}
+
+/* ---- The trick ------------------------------------------------------------- */
+
+.trick-area {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.play {
+  position: absolute;
+  z-index: 3;
+}
+
+.play-tag,
+.grid-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.play-tag {
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  transform: translateX(-50%);
+}
+
+.play.win .card,
+.grid-cell.win .card {
+  box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.play.win .play-tag,
+.grid-cell.win .grid-tag {
+  color: var(--gold-soft);
+}
+
+.trick-line {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.trick-points {
+  flex: none;
+}
+
+.trick-points b {
+  color: var(--text);
+}
+
+.failed-throw {
+  min-width: 0;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 139, 128, 0.55);
+  border-radius: 6px;
+  background: rgba(70, 20, 22, 0.92);
+  color: #ffd2cc;
+  white-space: normal;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.your-turn {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--gold);
+  border-radius: 8px;
+  background: rgba(231, 184, 75, 0.08);
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The trick grid of a big table. */
+.trick-grid {
+  position: absolute;
+  z-index: 3;
+}
+
+.grid-cell {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 1px;
+}
+
+.grid-cell.win .grid-name {
+  color: var(--gold-soft);
+}
+
+.grid-cell.led .grid-name {
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 2px;
+}
+
+/* The name first: a tag that does not fit beside it wraps onto a second line,
+   below the label's height (TrickArea sets it), and so out of sight. */
+.grid-label {
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  align-items: center;
+  gap: 4px 3px;
+  overflow: hidden;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.grid-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.grid-tag {
+  flex: none;
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+}
+
+.grid-wait {
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+/* The viewer's place, while it is their move. */
+.grid-wait.mine {
+  border: 1.5px dashed var(--gold);
+  background: rgba(231, 184, 75, 0.12);
+}
+
+/* Announcements over the top of the table area. */
+.toasts {
+  position: absolute;
+  z-index: 40;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: 420px;
+  padding: 3px 10px;
+  border: 1px solid rgba(240, 207, 124, 0.5);
+  border-radius: 999px;
+  background: rgba(15, 23, 40, 0.94);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  color: var(--gold-soft);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---- Action row (mockup .actL) --------------------------------------------- */
+
+.action-row {
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+.hint-line {
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--hint-bg);
+  color: var(--hint-text);
+  font-size: 11.5px;
+  line-height: 1.18;
+}
+
+.hint-line span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.hint-line.warn {
+  background: rgba(231, 184, 75, 0.14);
+  color: var(--gold-soft);
+}
+
+.hint-line.problem {
+  background: rgba(200, 55, 45, 0.2);
+  color: #ffb9b0;
+}
+
+.btn.btn-small {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+.btn.btn-play {
+  min-width: 84px;
+}
+
+/* The dealer's look at its buried cards: narrow, beside the other buttons. */
+.btn.btn-buried {
+  flex: none;
+  padding: 0 10px;
+}
+
+/* ---- Hand ------------------------------------------------------------------ */
+
+.hand {
+  flex: none;
+  height: 84px;
+  padding: 0 12px;
+}
+
+.hand-row {
+  position: relative;
+  height: 84px;
+}
+
+.hand .card {
+  position: absolute;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.hand .card.sel {
+  transform: translateY(-10px);
+  box-shadow: 0 0 0 2px var(--gold), 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hand .card:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+/* Above the hand's cards (and a lifted card), below the sheets and their scrim. */
+.tractor-box {
+  position: absolute;
+  z-index: 1;
+  border: 2.5px solid var(--tractor);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* ---- Sheets ---------------------------------------------------------------- */
+
+.sheet-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: rgba(5, 9, 18, 0.62);
+}
+
+.sheet {
+  width: 420px;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.sheet.wide {
+  width: 640px;
+}
+
+.sheet-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+/* What does not fit under the head scrolls inside the sheet (a big table's
+   calls, a long last trick), never cut off at the bottom. */
+.sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* The body takes the keyboard focus only while it scrolls (SheetFrame). */
+.sheet-body:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.sheet-title {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.sheet-sub.section-label {
+  margin: 8px 0 4px;
+}
+
+.sheet-note {
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.sheet-note.levels-trump {
+  margin-top: 6px;
+}
+
+.sheet-note.strong {
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.level-rows {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px 14px;
+}
+
+.level-rows.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.level-row {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.level-row.offline .level-name {
+  color: var(--muted);
+}
+
+.level-seat {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.level-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.level-you {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.level-row .seat-off {
+  margin-left: 0;
+}
+
+.level-points {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--blue);
+}
+
+.level-lv {
+  flex: none;
+  min-width: 40px;
+  text-align: right;
+  color: var(--text);
+}
+
+.call-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.call-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.call-row .call-card {
+  font-size: 11px;
+}
+
+.call-row-status {
+  font-weight: 700;
+}
+
+.call-row-status.answered {
+  color: #7be3c1;
+}
+
+.call-row-holds {
+  margin-left: auto;
+  color: var(--muted);
+}
+
+/* Every declaration of the round, in order, on one wrapping line. */
+.decl-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 6px;
+}
+
+.decl-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.decl-row.standing {
+  border-color: rgba(240, 207, 124, 0.55);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.decl-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+/* The dealer's buried cards, in hand order, wrapping (up to 31). */
+.buried-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.buried-slot {
+  display: block;
+}
+
+.sheet-note.buried-note {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.failed-throw.in-sheet {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 11.5px;
+}
+
+.last-plays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.last-play {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.last-play.win .card {
+  box-shadow: 0 0 0 2px var(--gold), 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.last-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.last-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}

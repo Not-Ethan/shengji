@@ -1,0 +1,3 @@
+Public source snapshot from the chinesepoker project, commit 268f122c889dfe881aa07d6ee33a92ae21a5bcca.
+Prepared December 1, 2026. demo/ contains a scripted local application recording.
+Copied third-party documentation snapshots and generated/runtime files are excluded.

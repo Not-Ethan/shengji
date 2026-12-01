@@ -1,0 +1,34 @@
+/* Design tokens, taken from the mockups (docs/superpowers/specs/mockups/*.html). */
+
+:root {
+  --bg: #0f1728;
+  --panel: #17233a;
+  --felt-a: #24385f;
+  --felt-b: #182743;
+  --text: #e9edf5;
+  --muted: #93a0b8;
+  --line: rgba(255, 255, 255, 0.14);
+  --gold: #e7b84b;
+  --gold-ink: #231a05;
+  --gold-soft: #f0cf7c;
+  --blue: #7fb4ff;
+  --red-suit: #c8372d;
+  --card: #fbf8f1;
+  --card-trump: #fff3d1;
+  --tractor: #2fc296;
+  --up: #6fdc9f;
+
+  /* Supporting shades used across the mockups. */
+  --text-soft: #c7cfdd;
+  --line-faint: rgba(255, 255, 255, 0.06);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --field: rgba(255, 255, 255, 0.06);
+  --hint-bg: rgba(127, 180, 255, 0.12);
+  --hint-text: #b9d4ff;
+  --red-soft: #ff8b80;
+  --card-ink: #1b1b1b;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+}

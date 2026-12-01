@@ -1,0 +1,680 @@
+/* The table before play (plan Task 19; mockups dealing.png, burying.png,
+   calling.png and round-flow.html .sbtn, .slots, .slot2, .c.new, .panelL,
+   .callcard, .picker, .pb, .see). Sizes are logical px in the scaled stage.
+   Every z-index stays below the sheets' scrim (table.css .sheet-scrim). */
+
+/* ---- Top bar notes ---------------------------------------------------------- */
+
+.topbar-note {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-soft);
+  font-size: 11px;
+}
+
+.topbar-note .sep {
+  color: var(--muted);
+}
+
+.topbar-status {
+  flex: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+/* ---- Seats ------------------------------------------------------------------- */
+
+.seat-passed {
+  flex: none;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-soft);
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+/* A compact chip has about 58 px for the level, its dots and this. */
+.seat.compact .seat-passed {
+  padding: 0 3px;
+  font-size: 8px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---- Cards from the kitty, while burying (mockup .c.new) --------------------- */
+
+.card.kitty {
+  overflow: visible;
+}
+
+.card.kitty::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 1px rgba(15, 23, 40, 0.6);
+}
+
+.hand .card:disabled {
+  cursor: default;
+}
+
+/* Two rows: a chosen card lifts less, so that a chosen card in the second
+   row does not hide the suit of the card above it (the ring and the slot
+   already show it is chosen). */
+.hand.two-rows .card.sel {
+  transform: translateY(-4px);
+}
+
+/* ---- The centre of the table ------------------------------------------------- */
+
+.phase-center {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.phase-center button {
+  pointer-events: auto;
+}
+
+.phase-tag {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Dealing: the deck, the count, the countdown; the cards shown beside them. */
+.deal-center {
+  gap: 30px;
+}
+
+.deal-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.deck {
+  width: 34px;
+  height: 46px;
+  margin: 0 6px 6px 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  background: #2f4a7d;
+  box-shadow: 3px 3px 0 #263c69, 6px 6px 0 #1e3057;
+}
+
+.deal-line {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.deal-passed {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-soft);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.showed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.showed .phase-tag {
+  color: var(--gold-soft);
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold-soft);
+}
+
+.countdown-track {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+.countdown-fill {
+  stroke: var(--gold);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+/* Burying: the slots and the count (mockup .slots, .slot2). */
+.bury-center {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slots {
+  display: grid;
+  justify-content: center;
+}
+
+.slot {
+  display: block;
+  border-radius: 5px;
+}
+
+.slot.empty {
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+}
+
+.slot.filled {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.slot.filled:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+.bury-count {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.bury-count b {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bury-count b.bury-points {
+  color: var(--gold-soft);
+}
+
+/* Someone else acts: a message, and the kitty cards turned up (rules 6.4). */
+.wait-center {
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wait-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.wait-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.wait-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: wait-dot 1.2s ease-in-out infinite;
+}
+
+.wait-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.wait-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes wait-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wait-dots i {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+.kitty-revealed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---- The declare buttons (mockup .sbtn, .lbl2) ------------------------------- */
+
+.declare-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.declare-label {
+  flex: none;
+  margin-right: 2px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.declare-slot {
+  position: relative;
+  flex: none;
+}
+
+.sbtn {
+  height: 28px;
+  min-width: 42px;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: #56627a;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sbtn:disabled {
+  cursor: default;
+}
+
+.sbtn small {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sbtn-jk {
+  font-size: 11px;
+  letter-spacing: -0.06em;
+}
+
+.sbtn.on {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+
+.sbtn.on .sbtn-suit.red {
+  color: #8e1f17;
+}
+
+.sbtn.on:active {
+  transform: translateY(1px);
+}
+
+.sbtn.open {
+  box-shadow: 0 0 0 2px rgba(240, 207, 124, 0.45);
+}
+
+.sbtn:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+/* The choices of a button that can declare more than one way, strongest first. */
+.declare-menu {
+  position: absolute;
+  z-index: 45;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 84px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.declare-menu-title {
+  padding: 0 2px 2px;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.declare-choice {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.declare-choice:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.btn.declare-pass {
+  min-width: 56px;
+  padding: 0 12px;
+}
+
+.btn.btn-bury,
+.btn.btn-call {
+  min-width: 96px;
+}
+
+/* ---- Calling friends (mockup .panelL, .callcol, .callcard, .picker) --------- */
+
+.table-area.call-area {
+  overflow: hidden;
+}
+
+.call-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 12px;
+  padding: 6px 14px 4px;
+}
+
+.call-col {
+  flex: 0 0 176px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.call-col-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.call-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+}
+
+.call-tile {
+  width: 100%;
+  display: block;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.call-tile.on {
+  border: 1.5px solid var(--gold);
+  padding: 5.5px 9.5px;
+}
+
+.call-tile.never .call-tile-card {
+  color: var(--gold-soft);
+}
+
+.call-tile.dup {
+  border-color: rgba(255, 139, 128, 0.8);
+}
+
+.call-tile:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+.call-tile-n {
+  display: block;
+}
+
+.call-tile-card {
+  display: block;
+  margin: 1px 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.call-tile-card .red {
+  color: var(--red-soft);
+}
+
+.call-tile-card .call-x,
+.see .call-x {
+  margin-left: 3px;
+}
+
+.call-tile-sub {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Three calls: the label and the card on one line. */
+.call-list.snug .call-tile {
+  padding: 4px 9px;
+}
+
+.call-list.snug .call-tile.on {
+  padding: 3.5px 8.5px;
+}
+
+.call-list.snug .call-tile-n {
+  display: inline;
+  margin-right: 6px;
+}
+
+.call-list.snug .call-tile-card {
+  display: inline;
+  font-size: 13px;
+}
+
+/* Four calls or more: small chips in two columns, each with which copy on its
+   first line and the card on its second. The column takes what the picker can
+   spare (its rows need about 440 px), and the two columns keep to half the
+   list each (minmax(0, …)), so a long call never pushes a chip under the
+   picker; "Small joker ×6" fits a chip even at 667 px. Seven calls (sixteen
+   players) are four rows: 4 × 28 + 3 × 3 = 121 px, inside the 320 px screen's
+   list. */
+.call-col.tight {
+  flex-basis: clamp(176px, calc(100% - 449px), 216px);
+  gap: 4px;
+}
+
+.call-list.tight {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 4px;
+}
+
+.call-list.tight .call-tile {
+  min-width: 0;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5px;
+  border-radius: 8px;
+  line-height: 1.1;
+}
+
+.call-list.tight .call-tile.on {
+  padding: 0 4.5px;
+}
+
+.call-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 9px;
+}
+
+.call-tile-which {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.call-list.tight .call-tile-n {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 8px;
+  font-weight: 800;
+  color: var(--text-soft);
+}
+
+.call-list.tight .call-tile-card {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10.5px;
+}
+
+.call-list.tight .call-tile-card .call-x {
+  margin-left: 2px;
+}
+
+.picker {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.prow {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.prow .lb {
+  flex: none;
+  width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pb {
+  flex: none;
+  height: 24px;
+  min-width: 24px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pb.red {
+  color: var(--red-soft);
+}
+
+.pb.jk {
+  font-size: 11px;
+}
+
+.pb.on {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.pb.on.red {
+  color: var(--red-suit);
+}
+
+.pb:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+.see {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.see b {
+  font-weight: 700;
+  color: var(--gold-soft);
+}

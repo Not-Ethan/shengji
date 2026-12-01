@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shengji hand ideas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e5dc;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;color:#1b1b1b;padding:24px;zoom:2}
+.sheet{display:inline-flex;gap:40px;padding:28px 32px 32px;background:#e9e5dc;align-items:flex-start;margin-bottom:24px}
+.col{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cap{font-size:16px;font-weight:700}
+.cap small{display:block;font-weight:400;color:#6a665e;font-size:13px;margin-top:3px;max-width:372px;line-height:1.35}
+.cap.wide small{max-width:760px}
+.phone{width:376px;height:736px;border-radius:40px;background:#0b0f18;padding:8px;box-shadow:0 12px 30px rgba(20,20,40,.25)}
+.app{width:360px;height:720px;border-radius:32px;overflow:hidden;background:#0f1728;color:#e9edf5;display:flex;flex-direction:column;position:relative}
+.phoneL{width:792px;height:372px;border-radius:44px;background:#0b0f18;padding:16px;box-shadow:0 12px 30px rgba(20,20,40,.25)}
+.appL{width:760px;height:340px;border-radius:26px;overflow:hidden;background:#0f1728;color:#e9edf5;display:flex;flex-direction:column;position:relative}
+
+.bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#93a0b8}
+.trump{display:flex;align-items:center;gap:6px;background:#e7b84b;color:#231a05;font-weight:800;font-size:14px;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.trump span{font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.lang{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:8px;overflow:hidden;font-size:11px;flex:none}
+.lang b{padding:4px 7px;font-weight:600;color:#93a0b8}
+.lang b.on{background:#e9edf5;color:#0f1728}
+.strip{flex:none;height:58px;padding:8px 14px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.calls{display:flex;gap:6px;align-items:center;font-size:11px;color:#93a0b8;white-space:nowrap}
+.call{display:flex;align-items:center;gap:5px;padding:2px 8px 2px 3px;border-radius:999px;font-size:11px;font-weight:600;border:1px dashed rgba(255,255,255,.3);color:#c7cfdd}
+.call i{font-style:normal;background:#fbf8f1;color:#c8372d;border-radius:999px;padding:1px 6px;font-weight:800}
+.call i.blk{color:#1b1b1b}
+.meter{display:flex;align-items:center;gap:8px;font-size:11px;color:#93a0b8;white-space:nowrap}
+.meter .track{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+.meter b{color:#e9edf5;font-weight:700}
+
+.table{flex:1;position:relative;min-height:0}
+.felt{position:absolute;left:54px;right:54px;top:40px;bottom:12px;border-radius:80px;background:radial-gradient(ellipse at 50% 40%,#24385f,#182743);border:1px solid rgba(255,255,255,.08)}
+.seat{position:absolute;transform:translate(-50%,-50%);width:98px;white-space:nowrap;background:#17233a;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:5px 7px 6px;font-size:10px;color:#93a0b8;line-height:1.3;z-index:2}
+.seat .nm{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#e9edf5}
+.seat .lv{margin-left:auto;font-size:10px;font-weight:600;color:#93a0b8}
+.seat .l2 b{color:#7fb4ff;font-weight:700}
+.seat.zj{border-color:rgba(231,184,75,.75)}
+.seat.turn{border:1.5px dashed #e7b84b}
+.think{color:#f0cf7c;font-weight:700}
+.bdg{font-size:9.5px;font-weight:800;border-radius:4px;padding:1px 4px}
+.bdg.z{background:#e7b84b;color:#231a05}
+.play{position:absolute;transform:translate(-50%,-50%);display:flex;z-index:3}
+.play .c{position:relative;margin-left:-14px}
+.play .c:first-child{margin-left:0}
+.play.win .c{box-shadow:0 0 0 2px #e7b84b,0 2px 6px rgba(0,0,0,.4)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:-14px;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#93a0b8;white-space:nowrap}
+.play.win .tag{color:#f0cf7c}
+.pot{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:10.5px;font-weight:600;color:#93a0b8;white-space:nowrap}
+.pot b{color:#e9edf5}
+.slot{position:absolute;left:50%;transform:translateX(-50%);width:84px;border-radius:8px;border:1.5px dashed #e7b84b;color:#f0cf7c;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:3;background:rgba(231,184,75,.08)}
+
+.hint{flex:none;height:28px;margin:6px 12px 0;padding:0 10px;border-radius:8px;background:rgba(127,180,255,.12);color:#b9d4ff;font-size:11.5px;display:flex;align-items:center;white-space:nowrap}
+.hh{flex:none;height:24px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;font-size:11px;color:#93a0b8}
+.hh b{color:#e9edf5}
+.hand{flex:none;position:relative}
+.rl{position:absolute;left:9px;width:17px;height:17px;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#c7cfdd}
+.rl.red{color:#ff8b80}
+.rl.t{background:#e7b84b;color:#231a05;font-size:9px}
+.act{flex:none;display:flex;gap:8px;padding:8px 12px 14px}
+.btn{flex:1;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap}
+.btn.ghost{flex:0 0 84px;border:1px solid rgba(255,255,255,.2);color:#c7cfdd}
+.btn.go{background:#e7b84b;color:#231a05}
+
+.c{width:40px;height:56px;border-radius:6px;background:#fbf8f1;color:#1b1b1b;box-shadow:0 1px 3px rgba(0,0,0,.45);border:1px solid rgba(0,0,0,.2);padding:3px 0 0 4px;font-weight:800;line-height:1;flex:none}
+.hand .c{position:absolute}
+.c .r{display:block;font-size:15px;letter-spacing:-.04em}
+.c .r.ten{letter-spacing:-.1em;margin-left:-1px}
+.c .s{display:block;font-size:13px;margin-top:1px}
+.c .s.jk{font-size:7px;letter-spacing:.02em;margin-top:3px}
+.c.red{color:#c8372d}
+.c.t{background:#fff3d1}
+.c.sel{transform:translateY(-10px);box-shadow:0 0 0 2px #e7b84b,0 4px 8px rgba(0,0,0,.5)}
+.c.mc{width:30px;height:42px;padding:2px 0 0 3px;border-radius:5px}
+.c.mc .r{font-size:12px}.c.mc .s{font-size:11px}
+.c.xl{width:52px;height:72px;padding:5px 0 0 6px;border-radius:7px}
+.c.xl .r{font-size:19px}.c.xl .s{font-size:17px;margin-top:2px}
+.c.xl .s.jk{font-size:9px;margin-top:5px}
+.c.lg{width:50px;height:72px;padding:4px 0 0 5px;border-radius:7px}
+.c.lg .r{font-size:17px}.c.lg .s{font-size:15px;margin-top:2px}
+.c.lg .s.jk{font-size:8px;margin-top:5px}
+
+/* landscape */
+.barL{height:32px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:10.5px;color:#93a0b8;white-space:nowrap}
+.barL .trump{font-size:12px;padding:3px 9px}
+.barL .meter{width:170px;margin-left:auto}
+.tableL .felt{left:118px;right:118px;top:26px;bottom:4px;border-radius:70px}
+.actL{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px}
+.actL .hint{margin:0;flex:1;height:26px}
+.actL .btn{height:28px;font-size:12.5px;border-radius:9px;flex:none;padding:0 16px}
+.actL .btn.ghost{flex:none}
+
+/* tiles */
+.tile{position:absolute;width:32px;height:40px;border-radius:6px;background:#fbf8f1;color:#1b1b1b;border:1px solid rgba(0,0,0,.2);box-shadow:0 1px 2px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.tile .r{font-size:15px;letter-spacing:-.04em}
+.tile .s{font-size:11px;margin-top:2px}
+.tile .s.jk{font-size:7px}
+.tile.red{color:#c8372d}
+.tile.t{background:#fff3d1}
+.tile.sel{transform:translateY(-5px);box-shadow:0 0 0 2px #e7b84b,0 3px 6px rgba(0,0,0,.5)}
+
+/* collapsed summary + open sheet */
+.sum{flex:none;margin:0 10px 12px;background:#17233a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 12px 10px}
+.sum .top{display:flex;justify-content:space-between;font-size:11px;color:#93a0b8;margin-bottom:6px}
+.sum .top b{color:#e9edf5}
+.sum .top span:last-child{color:#f0cf7c;font-weight:700}
+.sl{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;letter-spacing:.02em;line-height:1.55;white-space:nowrap}
+.sl i{font-style:normal;width:17px;height:17px;border-radius:50%;font-size:10.5px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);flex:none}
+.sl i.t{background:#e7b84b;color:#231a05;font-size:9px}
+.sl .red{color:#ff8b80}
+.sl span{margin-right:5px}
+.mini{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px 12px}
+.mrow{display:flex;justify-content:space-between}
+.mcol{width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#93a0b8;white-space:nowrap}
+.mcol .nm{font-size:12px;font-weight:700;color:#e9edf5;display:flex;gap:3px;align-items:center}
+.mcol .pl{height:42px;display:flex;align-items:center}
+.mcol .pl .c{margin-left:-14px}.mcol .pl .c:first-child{margin-left:0}
+.mcol.win .pl .c{box-shadow:0 0 0 2px #e7b84b}
+.mcol .wait{width:46px;height:42px;border-radius:5px;border:1px dashed rgba(255,255,255,.2)}
+.mcol .tg{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;height:10px}
+.mcol.win .tg{color:#f0cf7c}
+.mnote{text-align:center;font-size:10.5px;color:#93a0b8}
+.mnote b{color:#e9edf5}
+.open{flex:none;background:#17233a;border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:6px;display:flex;flex-direction:column}
+.grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 auto 2px}
+.open .hint{margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="sheet" id="shot-c">
+  <div class="col">
+    <div class="cap wide">C · Turn the phone sideways
+      <small>The whole hand in one sorted row of full-size cards, the way most card apps do it. A laptop gets this same layout with more room.</small></div>
+    <div class="phoneL"><div class="appL" id="appC"></div></div>
+  </div>
+</div>
+<br>
+<div class="sheet" id="shot-d">
+  <div class="col">
+    <div class="cap">D · Upright, small whole cards
+      <small>Nothing overlaps, so every card is a clean tap target. The cards are small.</small></div>
+    <div class="phone"><div class="app" id="appD"></div></div>
+  </div>
+</div>
+<br>
+<div class="sheet" id="shot-e">
+  <div class="col">
+    <div class="cap">E · Upright, while you wait
+      <small>The table fills the screen and your hand is a short summary at the bottom.</small></div>
+    <div class="phone"><div class="app" id="appE1"></div></div>
+  </div>
+  <div class="col">
+    <div class="cap">E · Upright, on your turn
+      <small>The hand slides up with big cards and the trick shrinks to a strip.</small></div>
+    <div class="phone"><div class="app" id="appE2"></div></div>
+  </div>
+</div>
+
+<script>
+var V = '︎';
+var TRUMP = ['BJ', 'SJ', '7♥', '7♦', 'A♠', 'K♠', '9♠', '9♠', '4♠'];
+var HEARTS = ['K♥', 'Q♥', 'Q♥', '8♥', '6♥', '3♥'];
+var CLUBS = ['A♣', '10♣', '10♣', '6♣', '4♣', '2♣'];
+var DIAMONDS = ['Q♦', '9♦', '5♦', '5♦', '3♦'];
+var GROUPS = [TRUMP, HEARTS, CLUBS, DIAMONDS];
+function isSel(gi, j) { return gi === 3 && (j === 2 || j === 3); }
+
+function card(code, cls, style, base) {
+  var r, s, red = false, jk = false;
+  if (code === 'BJ') { r = '★'; s = 'BIG'; red = true; jk = true; }
+  else if (code === 'SJ') { r = '★'; s = 'SML'; jk = true; }
+  else { s = code.slice(-1); r = code.slice(0, -1); red = (s === '♥' || s === '♦'); s += V; }
+  return '<div class="' + (base || 'c') + (red ? ' red' : '') + (cls ? ' ' + cls : '') + '"' + (style ? ' style="' + style + '"' : '') + '>' +
+    '<span class="r' + (r === '10' ? ' ten' : '') + '">' + r + '</span><span class="s' + (jk ? ' jk' : '') + '">' + s + '</span></div>';
+}
+function play(cards, style, tag, win) {
+  return '<div class="play' + (win ? ' win' : '') + '" style="' + style + '">' + (tag ? '<span class="tag">' + tag + '</span>' : '') +
+    cards.map(function (c) { return card(c, 'mc'); }).join('') + '</div>';
+}
+function seat(o) {
+  return '<div class="seat' + (o.z ? ' zj' : '') + (o.turn ? ' turn' : '') + '" style="' + o.style + '">' +
+    '<div class="nm">' + o.n + (o.z ? '<span class="bdg z">庄</span>' : '') + '<span class="lv">Lv ' + o.lv + '</span></div>' +
+    '<div class="l2">' + o.cards + ' cards' + (o.z ? '' : ' · <b>0 pts</b>') + '</div>' +
+    (o.turn ? '<div class="think">choosing…</div>' : '') + '</div>';
+}
+function friends() {
+  return 'Friends<div class="call"><i>1st A♥' + V + '</i>waiting</div><div class="call"><i class="blk">2nd A♣' + V + '</i>waiting</div>';
+}
+function header() {
+  return '<div class="bar"><div class="code">7KQ4</div><div class="trump"><span>Trump</span>7♠' + V + '</div>' +
+    '<div class="lang"><b class="on">EN</b><b>中文</b></div></div>' +
+    '<div class="strip"><div class="calls">' + friends() + '</div>' +
+    '<div class="meter">Caught<div class="track"></div><b>0</b>/ 120</div></div>';
+}
+var HINT = 'Wei led a pair of ♦' + V + '. You have a ♦' + V + ' pair, so you must play it.';
+var PLAYBTN = 'Play 5♦' + V + ' 5♦' + V;
+
+function tableP(mine) {
+  var h = '<div class="table"><div class="felt"></div>' +
+    seat({ n: 'Wei', lv: 7, cards: 24, z: 1, style: 'left:50%;top:24px' }) +
+    seat({ n: 'Lin', lv: 3, cards: 24, style: 'left:53px;top:40%' }) +
+    seat({ n: 'Mei', lv: 4, cards: 26, style: 'left:calc(100% - 53px);top:40%' }) +
+    seat({ n: 'Jo', lv: 2, cards: mine ? 24 : 26, turn: !mine, style: 'left:53px;top:72%' }) +
+    seat({ n: 'Dan', lv: 6, cards: 26, style: 'left:calc(100% - 53px);top:72%' }) +
+    play(['J♦', 'J♦'], 'left:50%;top:84px', 'Led') +
+    play(['10♦', '6♦'], 'left:131px;top:42%');
+  if (mine) {
+    h += play(['K♦', 'K♦'], 'left:131px;top:72%', 'Winning', true) +
+      '<div class="pot" style="top:56%"><b>30 pts</b> in this trick</div>' +
+      '<div class="slot" style="bottom:16px;height:40px">Your turn</div>';
+  } else {
+    h += '<div class="pot" style="top:56%"><b>10 pts</b> in this trick</div>';
+  }
+  return h + '</div>';
+}
+
+/* C: landscape */
+(function () {
+  var h = '<div class="barL"><div class="code">7KQ4</div><div class="trump"><span>Trump</span>7♠' + V + '</div>' +
+    '<div class="calls">' + friends() + '</div>' +
+    '<div class="meter">Caught<div class="track"></div><b>0</b>/ 120</div>' +
+    '<div class="lang"><b class="on">EN</b><b>中文</b></div></div>' +
+    '<div class="table tableL"><div class="felt"></div>' +
+    seat({ n: 'Lin', lv: 3, cards: 24, style: 'left:215px;top:22px' }) +
+    seat({ n: 'Wei', lv: 7, cards: 24, z: 1, style: 'left:50%;top:22px' }) +
+    seat({ n: 'Mei', lv: 4, cards: 26, style: 'left:calc(100% - 215px);top:22px' }) +
+    seat({ n: 'Jo', lv: 2, cards: 24, style: 'left:58px;top:58%' }) +
+    seat({ n: 'Dan', lv: 6, cards: 26, style: 'left:calc(100% - 58px);top:58%' }) +
+    play(['J♦', 'J♦'], 'left:50%;top:80px', 'Led') +
+    play(['10♦', '6♦'], 'left:215px;top:80px') +
+    play(['K♦', 'K♦'], 'left:152px;top:58%', 'Winning', true) +
+    '<div class="pot" style="top:119px"><b>30 pts</b> in this trick</div>' +
+    '<div class="slot" style="bottom:7px;height:32px">Your turn</div></div>' +
+    '<div class="actL"><div class="hint">' + HINT + '</div><div class="btn ghost">Clear</div><div class="btn go">' + PLAYBTN + '</div></div>' +
+    '<div class="hand" style="height:84px">';
+  var x = 14;
+  GROUPS.forEach(function (g, gi) {
+    g.forEach(function (c, j) {
+      h += card(c, 'lg' + (gi === 0 ? ' t' : '') + (isSel(gi, j) ? ' sel' : ''), 'left:' + x + 'px;top:8px');
+      x += 26;
+    });
+    x += 7;
+  });
+  document.getElementById('appC').innerHTML = h + '</div>';
+})();
+
+/* D: portrait tiles */
+(function () {
+  var labels = [['T', 't'], ['♥' + V, 'red'], ['♣' + V, ''], ['♦' + V, 'red']];
+  var h = header() + tableP(true) + '<div class="hint">' + HINT + '</div>' +
+    '<div class="hh"><span><b>Your hand</b> · 26 cards</span><span>Lv 5 · <b>0 pts</b></span></div>' +
+    '<div class="hand" style="height:192px">';
+  GROUPS.forEach(function (g, gi) {
+    var y = 10 + gi * 46;
+    h += '<div class="rl ' + labels[gi][1] + '" style="top:' + (y + 11) + 'px">' + labels[gi][0] + '</div>';
+    g.forEach(function (c, j) {
+      h += card(c, (gi === 0 ? 't' : '') + (isSel(gi, j) ? ' sel' : ''), 'left:' + (34 + j * 36) + 'px;top:' + y + 'px', 'tile');
+    });
+  });
+  h += '</div><div class="act"><div class="btn ghost">Clear</div><div class="btn go">' + PLAYBTN + '</div></div>';
+  document.getElementById('appD').innerHTML = h;
+})();
+
+/* E1: waiting, hand collapsed */
+(function () {
+  function line(lbl, cls, cards, red) {
+    return '<div class="sl"><i class="' + cls + '">' + lbl + '</i><div class="' + (red ? 'red' : '') + '">' +
+      cards.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div></div>';
+  }
+  var h = header() + tableP(false) +
+    '<div class="sum"><div class="top"><span><b>Your hand</b> · 26 cards</span><span>Open ▲</span></div>' +
+    line('T', 't', ['★', '★', '7♥' + V, '7♦' + V, 'A', 'K', '9', '9', '4']) +
+    line('♥' + V, 'red', ['K', 'Q', 'Q', '8', '6', '3'], true) +
+    line('♣' + V, '', ['A', '10', '10', '6', '4', '2']) +
+    line('♦' + V, 'red', ['Q', '9', '5', '5', '3'], true) + '</div>';
+  document.getElementById('appE1').innerHTML = h;
+})();
+
+/* E2: my turn, hand open */
+(function () {
+  function mcol(name, z, cards, tag, win) {
+    return '<div class="mcol' + (win ? ' win' : '') + '"><div class="nm">' + name + (z ? '<span class="bdg z">庄</span>' : '') + '</div>' +
+      '<div class="pl">' + (cards ? cards.map(function (c) { return card(c, 'mc'); }).join('') : '<div class="wait"></div>') + '</div>' +
+      '<div class="tg">' + (tag || '') + '</div></div>';
+  }
+  var labels = [['T', 't'], ['♥' + V, 'red'], ['♣' + V, ''], ['♦' + V, 'red']];
+  var h = header() + '<div class="mini"><div class="mrow">' +
+    mcol('Wei', 1, ['J♦', 'J♦'], 'Led') + mcol('Lin', 0, ['10♦', '6♦']) + mcol('Jo', 0, ['K♦', 'K♦'], 'Winning', true) +
+    mcol('Dan', 0, null, 'next') + mcol('Mei', 0, null) + '</div>' +
+    '<div class="mnote"><b>30 pts</b> in this trick · tap here to see the full table</div></div>' +
+    '<div class="open"><div class="grab"></div>' +
+    '<div class="hint">' + HINT + '</div>' +
+    '<div class="hand" style="height:330px">';
+  GROUPS.forEach(function (g, gi) {
+    var y = 16 + gi * 78;
+    h += '<div class="rl ' + labels[gi][1] + '" style="top:' + (y + 26) + 'px">' + labels[gi][0] + '</div>';
+    g.forEach(function (c, j) {
+      h += card(c, 'xl' + (gi === 0 ? ' t' : '') + (isSel(gi, j) ? ' sel' : ''), 'left:' + (32 + j * 33) + 'px;top:' + y + 'px');
+    });
+  });
+  h += '</div><div class="act"><div class="btn ghost">Clear</div><div class="btn go">' + PLAYBTN + '</div></div></div>';
+  document.getElementById('appE2').innerHTML = h;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+/* Card faces in HTML and CSS (mockups hand-ideas.html and round-flow.html,
+   .c, .c.lg, .c.mc). The inner sizes are em-based on the 'xs' size, which the
+   trick grid of a big table sizes inline. */
+
+.card {
+  position: relative;
+  flex: none;
+  display: block;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: var(--card);
+  color: var(--card-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  font-weight: 800;
+  line-height: 1;
+  text-align: left;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card.red {
+  color: var(--red-suit);
+}
+
+.card.t {
+  background: var(--card-trump);
+}
+
+.card-rank {
+  display: block;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.card-rank.ten {
+  letter-spacing: -0.1em;
+  margin-left: -1px;
+}
+
+.card-suit {
+  display: block;
+  white-space: nowrap;
+}
+
+.card-suit.jk {
+  letter-spacing: 0.02em;
+}
+
+/* In the hand: 50 × 72. */
+.card-lg {
+  width: 50px;
+  height: 72px;
+  border-radius: 7px;
+  padding: 4px 0 0 5px;
+  font-size: 17px;
+}
+
+.card-lg .card-suit {
+  margin-top: 2px;
+  font-size: 15px;
+}
+
+.card-lg .card-suit.jk {
+  margin-top: 5px;
+  font-size: 8px;
+}
+
+/* In a trick: 30 × 42. */
+.card-mc {
+  width: 30px;
+  height: 42px;
+  border-radius: 5px;
+  padding: 2px 0 0 3px;
+  font-size: 12px;
+}
+
+.card-mc .card-suit {
+  margin-top: 1px;
+  font-size: 11px;
+}
+
+.card-mc .card-suit.jk {
+  margin-top: 3px;
+  font-size: 6px;
+}
+
+/* In the trick grid: size and font size set inline. */
+.card-xs {
+  border-radius: 4px;
+  padding: 0.12em 0 0 0.2em;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.card-xs .card-suit {
+  font-size: 0.9em;
+}
+
+.card-xs .card-suit.jk {
+  margin-top: 0.3em;
+  font-size: 0.45em;
+}
+
+.card-row {
+  display: flex;
+}

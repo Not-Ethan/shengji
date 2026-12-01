@@ -1,0 +1,465 @@
+/* The lobby (design 5.2; content from mockups/lobby-portrait-draft.png, laid
+   out sideways). Two columns on the stage's logical canvas: at the phone
+   target (320 px tall) the body leaves 252 px, which the left column fills and
+   the seating list shares with Start game, scrolling inside itself when the
+   table is large. Colours and control shapes follow mockups/round-flow.html
+   (.pb segments, .btn.go, .seat). */
+
+.lobby {
+  margin: auto;
+  width: 100%;
+  max-width: 860px;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  gap: 16px;
+}
+
+.lobby-side {
+  flex: 0 0 260px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lobby-main {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Room code and invite link ------------------------------------------- */
+
+.lobby-invite {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lobby-code-box {
+  min-width: 0;
+}
+
+.section-label.lobby-code-label {
+  margin: 0 0 3px;
+}
+
+.lobby-code {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.btn.lobby-copy {
+  height: 32px;
+  padding: 0 12px;
+  margin-bottom: 2px;
+  border-radius: 10px;
+  font-size: 12.5px;
+}
+
+/* Two labels in one cell: the button is as wide as the longer one. */
+.swap {
+  display: grid;
+}
+
+.swap > span {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.swap > span[aria-hidden='true'] {
+  visibility: hidden;
+}
+
+/* ---- Settings ------------------------------------------------------------ */
+
+.panel.lobby-settings {
+  padding: 9px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lobby-setting-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.seg {
+  display: flex;
+  gap: 3px;
+}
+
+.seg button {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 26px;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg button:hover:not(:disabled):not(.on) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.seg button.on {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+/* The deck count Auto stands for right now. */
+.seg button.implied {
+  border-style: dashed;
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+.seg button:disabled {
+  cursor: default;
+}
+
+.seg button:disabled:not(.on):not(.implied) {
+  opacity: 0.5;
+}
+
+.seg button:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 1px;
+}
+
+/* Up to ten deck counts at a big table (sixteen players): the numbers share
+   what Auto leaves, and "10" still fits in a 17 px segment. */
+.seg-decks {
+  gap: 2px;
+}
+
+.seg-decks button {
+  flex: 0 1 34px;
+  padding: 0;
+  font-size: 11.5px;
+}
+
+.seg-decks button.seg-auto {
+  flex: 0 0 auto;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* Nine or ten counts (13–16 players) on the narrowest stage. */
+.seg-decks.many button {
+  font-size: 11px;
+  letter-spacing: -0.03em;
+}
+
+.seg-decks.many button.seg-auto {
+  padding: 0 6px;
+  letter-spacing: 0;
+}
+
+/* The numbers: two columns, the threshold across both (as in the mockup). The
+   minimum height keeps the column still when the fourth player arrives. */
+.lobby-math {
+  min-height: 60px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 1px 10px;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--text-soft);
+}
+
+.lobby-math li {
+  white-space: nowrap;
+}
+
+.lobby-math .wide {
+  grid-column: 1 / -1;
+}
+
+.lobby-math b {
+  font-weight: 800;
+  color: var(--text);
+}
+
+.lobby-math.lobby-math-wait {
+  display: block;
+  color: var(--gold-soft);
+  font-weight: 700;
+}
+
+/* ---- Seating ------------------------------------------------------------- */
+
+.lobby-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lobby-head .section-label {
+  margin: 0;
+}
+
+.lobby-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.seat-list {
+  position: relative; /* rows' offsetTop is measured from here */
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* More rows past an edge (a big table on a phone): that edge fades out. */
+.seat-list.more-below {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16px), transparent);
+}
+
+.seat-list.more-above {
+  -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to top, #000 calc(100% - 16px), transparent);
+}
+
+.seat-list.more-above.more-below {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+}
+
+.seat-row {
+  flex: none;
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 3px 0 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Rows glide out of the way only while a drag is on; when it ends they take
+   their new places at once. */
+.seat-list.is-dragging .seat-row {
+  transition: transform 0.15s ease;
+}
+
+.seat-list.is-dragging .seat-row.dragging {
+  z-index: 2;
+  transition: none;
+  background: #1d2c49;
+  border-color: rgba(231, 184, 75, 0.75);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+.seat-list.is-dragging,
+.seat-list.is-dragging * {
+  cursor: grabbing;
+}
+
+.seat-num {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.seat-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.seat-row.offline .seat-name {
+  color: var(--muted);
+}
+
+.seat-row .badge-host {
+  flex: none;
+  margin-left: 0;
+}
+
+.seat-you {
+  flex: none;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.seat-offline {
+  flex: none;
+  padding: 0 4px;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 14px;
+  color: var(--muted);
+}
+
+.seat-tools {
+  flex: none;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.seat-tool {
+  flex: none;
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+}
+
+.seat-tool:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.seat-tool:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.seat-tool:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: -1px;
+}
+
+.seat-tool.remove {
+  color: var(--red-soft);
+}
+
+.seat-tool.remove.armed {
+  width: auto;
+  padding: 0 7px;
+  background: var(--red-suit);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.seat-tool-gap {
+  flex: none;
+  width: 24px;
+}
+
+.seat-grip {
+  flex: none;
+  width: 22px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn.seat-leave {
+  margin-left: auto;
+  height: 22px;
+  padding: 0 10px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+/* ---- Footer: note (or the last error) and Start game ---------------------- */
+
+.lobby-foot {
+  flex: none;
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lobby-note {
+  flex: 1;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.lobby-note.problem {
+  color: var(--red-soft);
+}
+
+.btn.lobby-start {
+  height: 36px;
+  padding: 0 22px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.lobby-waiting {
+  flex: none;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1.5px dashed rgba(231, 184, 75, 0.6);
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-soft);
+  white-space: nowrap;
+}

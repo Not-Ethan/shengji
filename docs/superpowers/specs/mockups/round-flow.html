@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Shengji round flow</title>
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#e9e5dc;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;color:#1b1b1b;padding:24px;zoom:2}
+.sheet{display:inline-flex;gap:40px;padding:28px 32px 32px;background:#e9e5dc;align-items:flex-start;margin-bottom:24px}
+.col{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cap{font-size:16px;font-weight:700}
+.cap small{display:block;font-weight:400;color:#6a665e;font-size:13px;margin-top:3px;max-width:372px;line-height:1.35}
+.cap.wide small{max-width:760px}
+.phone{width:376px;height:736px;border-radius:40px;background:#0b0f18;padding:8px;box-shadow:0 12px 30px rgba(20,20,40,.25)}
+.app{width:360px;height:720px;border-radius:32px;overflow:hidden;background:#0f1728;color:#e9edf5;display:flex;flex-direction:column;position:relative}
+.phoneL{width:792px;height:372px;border-radius:44px;background:#0b0f18;padding:16px;box-shadow:0 12px 30px rgba(20,20,40,.25)}
+.appL{width:760px;height:340px;border-radius:26px;overflow:hidden;background:#0f1728;color:#e9edf5;display:flex;flex-direction:column;position:relative}
+
+.bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none;border-bottom:1px solid rgba(255,255,255,.06)}
+.code{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#93a0b8}
+.trump{display:flex;align-items:center;gap:6px;background:#e7b84b;color:#231a05;font-weight:800;font-size:14px;padding:4px 11px;border-radius:999px;white-space:nowrap}
+.trump span{font-weight:700;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.lang{display:flex;border:1px solid rgba(255,255,255,.18);border-radius:8px;overflow:hidden;font-size:11px;flex:none}
+.lang b{padding:4px 7px;font-weight:600;color:#93a0b8}
+.lang b.on{background:#e9edf5;color:#0f1728}
+.strip{flex:none;height:58px;padding:8px 14px 0;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.calls{display:flex;gap:6px;align-items:center;font-size:11px;color:#93a0b8;white-space:nowrap}
+.call{display:flex;align-items:center;gap:5px;padding:2px 8px 2px 3px;border-radius:999px;font-size:11px;font-weight:600;border:1px dashed rgba(255,255,255,.3);color:#c7cfdd}
+.call i{font-style:normal;background:#fbf8f1;color:#c8372d;border-radius:999px;padding:1px 6px;font-weight:800}
+.call i.blk{color:#1b1b1b}
+.meter{display:flex;align-items:center;gap:8px;font-size:11px;color:#93a0b8;white-space:nowrap}
+.meter .track{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}
+.meter b{color:#e9edf5;font-weight:700}
+
+.table{flex:1;position:relative;min-height:0}
+.felt{position:absolute;left:54px;right:54px;top:40px;bottom:12px;border-radius:80px;background:radial-gradient(ellipse at 50% 40%,#24385f,#182743);border:1px solid rgba(255,255,255,.08)}
+.seat{position:absolute;transform:translate(-50%,-50%);width:98px;white-space:nowrap;background:#17233a;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:5px 7px 6px;font-size:10px;color:#93a0b8;line-height:1.3;z-index:2}
+.seat .nm{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:#e9edf5}
+.seat .lv{margin-left:auto;font-size:10px;font-weight:600;color:#93a0b8}
+.seat .l2 b{color:#7fb4ff;font-weight:700}
+.seat.zj{border-color:rgba(231,184,75,.75)}
+.seat.turn{border:1.5px dashed #e7b84b}
+.think{color:#f0cf7c;font-weight:700}
+.bdg{font-size:9.5px;font-weight:800;border-radius:4px;padding:1px 4px}
+.bdg.z{background:#e7b84b;color:#231a05}
+.play{position:absolute;transform:translate(-50%,-50%);display:flex;z-index:3}
+.play .c{position:relative;margin-left:-14px}
+.play .c:first-child{margin-left:0}
+.play.win .c{box-shadow:0 0 0 2px #e7b84b,0 2px 6px rgba(0,0,0,.4)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:-14px;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#93a0b8;white-space:nowrap}
+.play.win .tag{color:#f0cf7c}
+.pot{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:10.5px;font-weight:600;color:#93a0b8;white-space:nowrap}
+.pot b{color:#e9edf5}
+.slot{position:absolute;left:50%;transform:translateX(-50%);width:84px;border-radius:8px;border:1.5px dashed #e7b84b;color:#f0cf7c;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:3;background:rgba(231,184,75,.08)}
+
+.hint{flex:none;height:28px;margin:6px 12px 0;padding:0 10px;border-radius:8px;background:rgba(127,180,255,.12);color:#b9d4ff;font-size:11.5px;display:flex;align-items:center;white-space:nowrap}
+.hh{flex:none;height:24px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 14px;font-size:11px;color:#93a0b8}
+.hh b{color:#e9edf5}
+.hand{flex:none;position:relative}
+.rl{position:absolute;left:9px;width:17px;height:17px;border-radius:50%;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);color:#c7cfdd}
+.rl.red{color:#ff8b80}
+.rl.t{background:#e7b84b;color:#231a05;font-size:9px}
+.act{flex:none;display:flex;gap:8px;padding:8px 12px 14px}
+.btn{flex:1;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap}
+.btn.ghost{flex:0 0 84px;border:1px solid rgba(255,255,255,.2);color:#c7cfdd}
+.btn.go{background:#e7b84b;color:#231a05}
+
+.c{width:40px;height:56px;border-radius:6px;background:#fbf8f1;color:#1b1b1b;box-shadow:0 1px 3px rgba(0,0,0,.45);border:1px solid rgba(0,0,0,.2);padding:3px 0 0 4px;font-weight:800;line-height:1;flex:none}
+.hand .c{position:absolute}
+.c .r{display:block;font-size:15px;letter-spacing:-.04em}
+.c .r.ten{letter-spacing:-.1em;margin-left:-1px}
+.c .s{display:block;font-size:13px;margin-top:1px}
+.c .s.jk{font-size:7px;letter-spacing:.02em;margin-top:3px}
+.c.red{color:#c8372d}
+.c.t{background:#fff3d1}
+.c.sel{transform:translateY(-10px);box-shadow:0 0 0 2px #e7b84b,0 4px 8px rgba(0,0,0,.5)}
+.c.mc{width:30px;height:42px;padding:2px 0 0 3px;border-radius:5px}
+.c.mc .r{font-size:12px}.c.mc .s{font-size:11px}
+.c.xl{width:52px;height:72px;padding:5px 0 0 6px;border-radius:7px}
+.c.xl .r{font-size:19px}.c.xl .s{font-size:17px;margin-top:2px}
+.c.xl .s.jk{font-size:9px;margin-top:5px}
+.c.lg{width:50px;height:72px;padding:4px 0 0 5px;border-radius:7px}
+.c.lg .r{font-size:17px}.c.lg .s{font-size:15px;margin-top:2px}
+.c.lg .s.jk{font-size:8px;margin-top:5px}
+
+/* landscape */
+.barL{height:32px;flex:none;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:10.5px;color:#93a0b8;white-space:nowrap}
+.barL .trump{font-size:12px;padding:3px 9px}
+.barL .meter{width:170px;margin-left:auto}
+.tableL .felt{left:118px;right:118px;top:26px;bottom:4px;border-radius:70px}
+.actL{height:36px;flex:none;display:flex;align-items:center;gap:8px;padding:0 12px}
+.actL .hint{margin:0;flex:1;height:26px}
+.actL .btn{height:28px;font-size:12.5px;border-radius:9px;flex:none;padding:0 16px}
+.actL .btn.ghost{flex:none}
+
+/* tiles */
+.tile{position:absolute;width:32px;height:40px;border-radius:6px;background:#fbf8f1;color:#1b1b1b;border:1px solid rgba(0,0,0,.2);box-shadow:0 1px 2px rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+.tile .r{font-size:15px;letter-spacing:-.04em}
+.tile .s{font-size:11px;margin-top:2px}
+.tile .s.jk{font-size:7px}
+.tile.red{color:#c8372d}
+.tile.t{background:#fff3d1}
+.tile.sel{transform:translateY(-5px);box-shadow:0 0 0 2px #e7b84b,0 3px 6px rgba(0,0,0,.5)}
+
+/* collapsed summary + open sheet */
+.sum{flex:none;margin:0 10px 12px;background:#17233a;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 12px 10px}
+.sum .top{display:flex;justify-content:space-between;font-size:11px;color:#93a0b8;margin-bottom:6px}
+.sum .top b{color:#e9edf5}
+.sum .top span:last-child{color:#f0cf7c;font-weight:700}
+.sl{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;letter-spacing:.02em;line-height:1.55;white-space:nowrap}
+.sl i{font-style:normal;width:17px;height:17px;border-radius:50%;font-size:10.5px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);flex:none}
+.sl i.t{background:#e7b84b;color:#231a05;font-size:9px}
+.sl .red{color:#ff8b80}
+.sl span{margin-right:5px}
+.mini{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:6px 12px}
+.mrow{display:flex;justify-content:space-between}
+.mcol{width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:#93a0b8;white-space:nowrap}
+.mcol .nm{font-size:12px;font-weight:700;color:#e9edf5;display:flex;gap:3px;align-items:center}
+.mcol .pl{height:42px;display:flex;align-items:center}
+.mcol .pl .c{margin-left:-14px}.mcol .pl .c:first-child{margin-left:0}
+.mcol.win .pl .c{box-shadow:0 0 0 2px #e7b84b}
+.mcol .wait{width:46px;height:42px;border-radius:5px;border:1px dashed rgba(255,255,255,.2)}
+.mcol .tg{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;height:10px}
+.mcol.win .tg{color:#f0cf7c}
+.mnote{text-align:center;font-size:10.5px;color:#93a0b8}
+.mnote b{color:#e9edf5}
+.open{flex:none;background:#17233a;border-radius:18px 18px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:6px;display:flex;flex-direction:column}
+.grab{width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);margin:0 auto 2px}
+.open .hint{margin-top:4px}
+
+.hl{position:absolute;border-radius:10px;pointer-events:none;z-index:5;border:2.5px solid #2fc296}
+.sw{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:4px;border:2px solid #2fc296}
+.barL .mid{color:#c7cfdd}
+.barL .mid b{color:#fff}
+.barL .right{margin-left:auto;color:#c7cfdd;font-weight:600}
+.center{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);text-align:center;font-size:11.5px;color:#93a0b8;white-space:nowrap}
+.center b{color:#e9edf5}
+.center .big{font-size:14px;font-weight:800;color:#e9edf5;margin-bottom:6px}
+.deck{width:34px;height:46px;border-radius:6px;background:#2f4a7d;border:1px solid rgba(255,255,255,.3);box-shadow:3px 3px 0 #263c69,6px 6px 0 #1e3057;margin:0 auto 14px;transform:translateX(-3px)}
+.sbtn{height:28px;min-width:46px;padding:0 10px;border-radius:9px;border:1px solid rgba(255,255,255,.14);color:#56627a;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px;flex:none;white-space:nowrap}
+.sbtn.on{background:#e7b84b;color:#231a05;border-color:#e7b84b}
+.sbtn small{font-size:10px;font-weight:700}
+.lbl2{font-size:10.5px;color:#93a0b8;flex:none}
+.c.new::before{content:'';position:absolute;top:-7px;left:6px;width:6px;height:6px;border-radius:50%;background:#e7b84b}
+.slots{display:flex;gap:6px;justify-content:center;margin:0 0 7px}
+.slot2{width:30px;height:42px;border-radius:5px;border:1px dashed rgba(255,255,255,.35)}
+.btn.dim{background:rgba(231,184,75,.25);color:#a8955f}
+
+.panelL{flex:1;display:flex;gap:12px;padding:8px 14px 2px;min-height:0}
+.callcol{width:190px;display:flex;flex-direction:column;gap:6px}
+.pt{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#93a0b8}
+.callcard{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:7px 10px;background:#17233a;font-size:10.5px;color:#93a0b8;white-space:nowrap}
+.callcard.on{border:1.5px solid #e7b84b}
+.callcard b{display:block;font-size:16px;color:#e9edf5;margin:1px 0}
+.callcard b i{font-style:normal;color:#ff8b80}
+.picker{flex:1;background:#17233a;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:7px;justify-content:center}
+.prow{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#93a0b8;white-space:nowrap}
+.prow .lb{width:58px;flex:none}
+.pb{height:24px;min-width:27px;padding:0 6px;border-radius:7px;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#c7cfdd;white-space:nowrap}
+.pb.red{color:#ff8b80}
+.pb.on{background:#e9edf5;color:#0f1728;border-color:#e9edf5}
+.pb.on.red{color:#c8372d}
+.pb.off{opacity:.3}
+.see{font-size:10.5px;color:#93a0b8;white-space:nowrap}
+.see b{color:#f0cf7c}
+
+.endL{flex:1;display:flex;gap:16px;padding:14px 16px 6px;min-height:0}
+.res{width:300px;display:flex;flex-direction:column;gap:9px}
+.res h4{font-size:20px;font-weight:800;color:#f0cf7c}
+.math{font-size:12px;color:#c7cfdd;line-height:1.6}
+.math b{color:#fff}
+.math .tot{border-top:1px solid rgba(255,255,255,.15);margin-top:4px;padding-top:4px;font-size:13px}
+.kitty{display:flex;gap:4px}
+.ptable{flex:1;background:#17233a;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:4px 14px;font-size:12px;align-self:flex-start}
+.prow2{display:grid;grid-template-columns:64px 72px 1fr 70px;align-items:center;height:33px;border-bottom:1px solid rgba(255,255,255,.07);color:#c7cfdd;white-space:nowrap}
+.prow2:last-child{border:0}
+.prow2 .n{font-weight:700;color:#e9edf5}
+.prow2 .side{font-size:10.5px;color:#93a0b8}
+.prow2 .side.g{color:#f0cf7c;font-weight:700}
+.up{color:#6fdc9f;font-weight:800;text-align:right}
+.same{color:#93a0b8;text-align:right}
+.footL{height:46px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px 8px;font-size:12.5px;color:#c7cfdd}
+.footL b{color:#fff}
+.footL .btn{flex:none;height:32px;padding:0 22px;margin-left:auto;font-size:13px;border-radius:10px}
+</style>
+</head>
+<body>
+
+<div class="sheet" id="shot-1"><div class="col">
+  <div class="cap wide">1 · Dealing and setting trump
+    <small>Cards arrive one at a time. The suit buttons light up the moment you hold enough to set or override the trump.</small></div>
+  <div class="phoneL"><div class="appL" id="f1"></div></div>
+</div></div><br>
+<div class="sheet" id="shot-2"><div class="col">
+  <div class="cap wide">2 · Burying (dealer only)
+    <small>The 底牌 joins your hand, marked with gold dots. Tap cards to move them into the six slots. <span class="sw"></span>is a 拖拉机.</small></div>
+  <div class="phoneL"><div class="appL" id="f2"></div></div>
+</div></div><br>
+<div class="sheet" id="shot-3"><div class="col">
+  <div class="cap wide">3 · Calling friends (dealer only)
+    <small>Pick the card, which copy, and how many together. Whether you hold one yourself is shown to everyone automatically.</small></div>
+  <div class="phoneL"><div class="appL" id="f3"></div></div>
+</div></div><br>
+<div class="sheet" id="shot-4"><div class="col">
+  <div class="cap wide">4 · End of the round
+    <small>The 底牌 is revealed, the points are added up, and everyone sees who moves up and who deals next.</small></div>
+  <div class="phoneL"><div class="appL" id="f4"></div></div>
+</div></div>
+
+<script>
+var V = '︎';
+function card(code, cls, style) {
+  var r, s, red = false, jk = false;
+  if (code === 'BJ') { r = '★'; s = 'BIG'; red = true; jk = true; }
+  else if (code === 'SJ') { r = '★'; s = 'SML'; jk = true; }
+  else { s = code.slice(-1); r = code.slice(0, -1); red = (s === '♥' || s === '♦'); s += V; }
+  return '<div class="c' + (red ? ' red' : '') + (cls ? ' ' + cls : '') + '"' + (style ? ' style="' + style + '"' : '') + '>' +
+    '<span class="r' + (r === '10' ? ' ten' : '') + '">' + r + '</span><span class="s' + (jk ? ' jk' : '') + '">' + s + '</span></div>';
+}
+function seat(n, lv, cards, style) {
+  return '<div class="seat" style="' + style + '"><div class="nm">' + n + '<span class="lv">Lv ' + lv + '</span></div><div class="l2">' + cards + ' cards</div></div>';
+}
+function seats(cards) {
+  return seat('Lin', 3, cards, 'left:215px;top:22px') + seat('Wei', 5, cards, 'left:50%;top:22px') +
+    seat('Mei', 4, cards, 'left:calc(100% - 215px);top:22px') + seat('Jo', 2, cards, 'left:58px;top:58%') +
+    seat('Dan', 6, cards, 'left:calc(100% - 58px);top:58%');
+}
+function bar(pill, mid, right) {
+  return '<div class="barL"><div class="code">7KQ4</div><div class="trump">' + pill + '</div><div class="mid">' + mid + '</div>' +
+    '<div class="right">' + right + '</div><div class="lang"><b class="on">EN</b><b>中文</b></div></div>';
+}
+function fan(groups, o) {
+  var x = 14, h = '', xs = [];
+  groups.forEach(function (g, gi) {
+    g.forEach(function (c, j) {
+      var k = gi + '-' + j;
+      xs.push(x);
+      h += card(c, 'lg' + (gi === 0 ? ' t' : '') + (o.sel && o.sel[k] ? ' sel' : '') + (o.nw && o.nw[k] ? ' new' : ''), 'left:' + x + 'px;top:10px');
+      x += o.step;
+    });
+    x += 7;
+  });
+  (o.tr || []).forEach(function (b) {
+    var w = xs[b[1]] - xs[b[0]] + (b[1] + 1 < xs.length ? xs[b[1] + 1] - xs[b[1]] : 50);
+    h += '<div class="hl" style="left:' + (xs[b[0]] - 3) + 'px;top:7px;width:' + (w + 6) + 'px;height:78px"></div>';
+  });
+  return '<div class="hand" style="height:86px">' + h + '</div>';
+}
+var T = ['BJ', 'SJ', '7♠', '7♠', '7♦', 'A♠', 'K♠', '9♠', '9♠', '6♠', '4♠'];
+
+/* 1 dealing */
+document.getElementById('f1').innerHTML =
+  bar('<span>Level</span>7', 'Trump so far: <b>♥' + V + '</b> · Lin showed one 7♥' + V, 'Dealing 14 / 26') +
+  '<div class="table tableL"><div class="felt"></div>' + seats(14) +
+  '<div class="play" style="left:215px;top:80px"><span class="tag">Showed</span>' + card('7♥', 'mc') + '</div>' +
+  '<div class="center"><div class="deck"></div>Dealing…</div></div>' +
+  '<div class="actL"><div class="hint">Your pair of 7♠' + V + ' can override Lin’s single 7♥' + V + '.</div>' +
+  '<span class="lbl2">Set trump</span>' +
+  '<div class="sbtn on">♠' + V + '<small>pair</small></div><div class="sbtn">♥' + V + '</div><div class="sbtn">♣' + V + '</div><div class="sbtn">♦' + V + '</div><div class="sbtn">★★<small>no trump</small></div></div>' +
+  fan([['SJ', '7♠', '7♠', '7♦'], ['K♠', '9♠'], ['A♥', '8♥', '3♥'], ['10♣', '4♣'], ['Q♦', '5♦', '5♦']], { step: 30 });
+
+/* 2 burying */
+document.getElementById('f2').innerHTML =
+  bar('<span>Trump</span>7♠' + V, 'You are the dealer', 'Bury 6 cards') +
+  '<div class="table tableL"><div class="felt"></div>' + seats(26) +
+  '<div class="center"><div class="slots">' + card('2♥', 'mc') + card('3♣', 'mc') + card('2♣', 'mc') + card('10♦', 'mc') +
+  '<div class="slot2"></div><div class="slot2"></div></div><b>4 of 6</b> chosen · <b>10 points</b> buried so far</div></div>' +
+  '<div class="actL"><div class="hint">Gold dots mark the 6 cards that came from the 底牌.</div>' +
+  '<div class="btn ghost">Clear</div><div class="btn go dim">Bury (4 / 6)</div></div>' +
+  fan([T, ['A♥', 'K♥', '8♥', '8♥', '6♥', '3♥', '2♥'], ['K♣', '10♣', '10♣', '9♣', '9♣', '3♣', '2♣'], ['Q♦', '10♦', '9♦', '5♦', '5♦', '3♦', '2♦']],
+    { step: 21, sel: { '1-6': 1, '2-5': 1, '2-6': 1, '3-1': 1 }, nw: { '0-9': 1, '1-6': 1, '2-0': 1, '2-5': 1, '3-1': 1, '3-6': 1 }, tr: [[19, 22]] });
+
+/* 3 calling */
+function pbs(list, on, off) {
+  return list.map(function (x) {
+    var red = x.indexOf('♥') >= 0 || x.indexOf('♦') >= 0;
+    return '<div class="pb' + (red ? ' red' : '') + (x === on ? ' on' : '') + (off && off.indexOf(x) >= 0 ? ' off' : '') + '">' + x + '</div>';
+  }).join('');
+}
+document.getElementById('f3').innerHTML =
+  bar('<span>Trump</span>7♠' + V, 'You are the dealer', 'Call 2 friends') +
+  '<div class="panelL"><div class="callcol"><div class="pt">Your calls</div>' +
+  '<div class="callcard"><span>Friend 1</span><b>1st A♣' + V + '</b>one card · you hold none</div>' +
+  '<div class="callcard on"><span>Friend 2</span><b>1st A<i>♥' + V + '</i></b>one card · you hold one</div></div>' +
+  '<div class="picker">' +
+  '<div class="prow"><span class="lb">Rank</span>' + pbs(['A', 'K', 'Q', 'J', '10', '9', '8', '7', '6', '5', '4', '3', '2'], 'A') + '</div>' +
+  '<div class="prow"><span class="lb">Suit</span>' + pbs(['♠' + V, '♥' + V, '♣' + V, '♦' + V, '★ small joker', '★ big joker'], '♥' + V) + '</div>' +
+  '<div class="prow"><span class="lb">Which copy</span>' + pbs(['1st', '2nd', '3rd'], '1st', ['3rd']) +
+  '<span class="lb" style="margin-left:18px;width:auto">Played together</span>' + pbs(['one card', 'pair', 'three'], 'one card') + '</div>' +
+  '<div class="see">Everyone will see: <b>1st A♥' + V + ' · dealer holds at least one</b></div>' +
+  '</div></div>' +
+  '<div class="actL"><div class="hint">Your own copies never count. The first other player to play it joins your side.</div>' +
+  '<div class="btn go">Confirm calls</div></div>' +
+  fan([T, ['A♥', 'K♥', '8♥', '8♥', '6♥', '3♥'], ['K♣', '10♣', '10♣', '9♣', '9♣'], ['Q♦', '9♦', '5♦', '5♦']], { step: 26, tr: [[18, 21]] });
+
+/* 4 round end */
+function prow(n, side, g, pts, lv, up) {
+  return '<div class="prow2"><span class="n">' + n + '</span><span class="side' + (g ? ' g' : '') + '">' + side + '</span><span>' + pts + '</span>' +
+    '<span class="' + (up ? 'up' : 'same') + '">' + lv + '</span></div>';
+}
+document.getElementById('f4').innerHTML =
+  bar('<span>Trump</span>7♠' + V, 'Round 4 finished', '') +
+  '<div class="endL"><div class="res"><h4>Your side holds</h4>' +
+  '<div class="math">Caught in tricks: <b>70</b><br>底牌: <b>10</b> points × <b>2</b> = <b>20</b>' +
+  '<br><span style="color:#93a0b8">Dan won the last trick with a pair</span>' +
+  '<div class="tot">Total <b>90</b> of the <b>120</b> they needed</div></div>' +
+  '<div><div class="pt" style="margin-bottom:5px">底牌</div><div class="kitty">' +
+  ['2♥', '3♣', '2♣', '10♦', '3♦', '2♦'].map(function (c) { return card(c, 'mc'); }).join('') + '</div></div></div>' +
+  '<div class="ptable">' +
+  prow('You', 'Dealer 庄', 1, '', 'Lv 7 → 8', 1) + prow('Mei', 'Friend', 1, '', 'Lv 4 → 5', 1) + prow('Lin', 'Friend', 1, '', 'Lv 3 → 4', 1) +
+  prow('Dan', 'Other side', 0, '35 pts', 'Lv 6') + prow('Wei', 'Other side', 0, '20 pts', 'Lv 5') + prow('Jo', 'Other side', 0, '15 pts', 'Lv 2') +
+  '</div></div>' +
+  '<div class="footL"><span>Next round: <b>Mei</b> deals, playing level <b>5</b>.</span><div class="btn go">Next round</div></div>';
+</script>
+</body>
+</html>
